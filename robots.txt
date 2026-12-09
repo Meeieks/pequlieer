@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://meeieks.github.io/pequlieer/sitemap.xml
+Sitemap: https://pequlieer.co.za/sitemap.xml
