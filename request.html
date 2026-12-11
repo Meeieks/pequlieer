@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Tell Pequlieer what service you need in Cape Town. Discuss the job, requirements and next steps for practical local help or a suitable provider.">
+<meta name="description" content="Enquire about services offered by Pequlieer in Cape Town. Tell us what you need and we will discuss scope, availability, pricing and booking arrangements.">
 <meta name="theme-color" content="#f8fcff">
-<link rel="canonical" href="https://meeieks.github.io/pequlieer/request.html">
+<link rel="canonical" href="https://pequlieer.co.za/request.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pequlieer">
 <meta property="og:title" content="Request a Service | Pequlieer">
@@ -29,7 +29,7 @@
     <a class="standalone-back" href="index.html#browse-services">← Back to service categories</a>
     <div class="standalone-layout">
       <form class="standalone-form request-form-wide" id="customer-request-form" aria-labelledby="customer-form-title" aria-describedby="customer-required-note">
-        <div class="standalone-form-heading"><p class="eyebrow">START YOUR REQUEST</p><h1 id="customer-form-title">What can we help with?</h1><p>A few details will help us understand the job and check whether a suitable local connection may be available.</p><p class="form-required-note" id="customer-required-note">Fields marked * are required.</p></div>
+        <div class="standalone-form-heading"><p class="eyebrow">START YOUR REQUEST</p><h1 id="customer-form-title">What can we help with?</h1><p>Share a few details so we can understand the service you need, discuss availability and prepare the next steps and quotation.</p><p class="form-required-note" id="customer-required-note">Fields marked * are required.</p></div>
         <div class="request-selection-summary" id="request-selection-summary" aria-live="polite">
           <span class="request-selection-icon" aria-hidden="true">✓</span>
           <div class="request-selection-copy">
@@ -80,7 +80,7 @@
   </div>
 </main>
 <footer class="standalone-footer">
-  <div class="standalone-container"><a class="brand footer-brand" href="index.html">PEQULIEER</a><p>You need it. We connect it.</p><p><a href="https://wa.me/27681226185" target="_blank" rel="noopener">WhatsApp: 068 122 6185</a></p><p><a href="privacy.html">Privacy Notice</a></p><a href="index.html">Back to homepage</a></div>
+  <div class="standalone-container"><a class="brand footer-brand" href="index.html">PEQULIEER</a><p>Practical services. Clear arrangements. One point of contact.</p><p><a href="https://wa.me/27681226185" target="_blank" rel="noopener">WhatsApp: 068 122 6185</a></p><p><a href="privacy.html">Privacy Notice</a></p><a href="index.html">Back to homepage</a></div>
 </footer>
 <script>
 (function(){
@@ -151,7 +151,7 @@
       ["When needed", document.getElementById("customer-when").value],
       ["Request details", detailField.value.trim()]
     ];
-    const message = "Hi Pequlieer, I’d like help finding a service.\n\n" + fields.filter(item => item[1]).map(item => item[0] + ": " + item[1]).join("\n");
+    const message = "Hi Pequlieer, I’d like to enquire about one of your services.\n\n" + fields.filter(item => item[1]).map(item => item[0] + ": " + item[1]).join("\n");
     const url = "https://wa.me/27681226185?text=" + encodeURIComponent(message);
     const fallback = document.getElementById("customer-whatsapp-fallback");
     fallback.href = url;
