@@ -2059,3 +2059,9 @@ details summary::after{
   content:none!important;
   display:none!important;
 }
+
+
+/* Hide the plus/minus markers on the expandable service category cards. */
+.popular-grid a.popular-card .popular-arrow{
+  display:none!important;
+}
