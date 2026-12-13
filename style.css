@@ -2039,3 +2039,23 @@ footer,.site-footer,.standalone-footer{background:var(--deep-blue)!important;col
 .team-support-points h3{margin:0 0 5px;color:#287eb8;font-size:1.08rem}
 .team-support-points p{margin:0;color:#526779;font-size:.91rem;line-height:1.65}
 @media(max-width:760px){.team-support-layout{grid-template-columns:1fr;gap:28px}.team-support-layout>div:first-child>p:last-child{font-size:.98rem}}
+
+
+/* Remove browser disclosure arrows from FAQ and other native details summaries. */
+.faq-list summary,
+details summary{
+  list-style:none!important;
+}
+.faq-list summary::-webkit-details-marker,
+details summary::-webkit-details-marker{
+  display:none!important;
+}
+.faq-list summary::marker,
+details summary::marker{
+  content:""!important;
+}
+.faq-list summary::after,
+details summary::after{
+  content:none!important;
+  display:none!important;
+}
