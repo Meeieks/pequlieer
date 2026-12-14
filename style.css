@@ -2069,3 +2069,26 @@ details summary::after{
 
 /* Hide the arrow icon beside each service option after a category is opened. */
 .category-service-link .category-service-check{display:none!important}
+
+
+/* Typography refresh: Inter throughout the Pequlieer website */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+html, body, body * {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+}
+body {
+  font-weight: 400;
+  letter-spacing: -0.005em;
+}
+h1, h2, h3, h4, h5, h6,
+.hero h1, .section h2, .statement h2, .not-listed h2 {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.nav nav a, .button, .nav-cta, button, .popular-card-copy strong {
+  font-weight: 500;
+}
+strong, b {
+  font-weight: 600;
+}
