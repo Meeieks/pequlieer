@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 /* System fonts are used for a lighter, faster-loading visual style. */
 :root{--ink:#18211e;--muted:#66716b;--paper:#fff9ef;--white:#fff;--line:#eadfce;--accent:#ff5b35;--dark:#173f38;--yellow:#ffd447;--teal:#35c7b4;--pink:#f06aa7;--purple:#7557d9;--soft:#f2e7d8}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif;line-height:1.6;overflow-x:hidden}.wide{width:min(1180px,90%);margin:auto}
@@ -2072,7 +2073,6 @@ details summary::after{
 
 
 /* Typography refresh: Inter throughout the Pequlieer website */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 html, body, body * {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
 }
