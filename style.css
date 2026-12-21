@@ -2092,3 +2092,65 @@ h1, h2, h3, h4, h5, h6,
 strong, b {
   font-weight: 600;
 }
+
+
+/* December 2026 brand and conversion refresh: clear blue, white and square-edged UI. */
+:root{
+  --brand-blue:#287eb8;
+  --deep-blue:#236b9d;
+  --sky:#83c9f4;
+  --cloud:#f8fcff;
+  --scarlet:#287eb8;
+  --card-radius:4px;
+  --button-radius:4px;
+}
+html{scroll-padding-top:90px}
+.site-header{background:rgba(248,252,255,.98)!important;border-bottom:1px solid #d9eaf5!important}
+.nav-cta,.button,.service-search button,.button.primary,.primary{
+  border-radius:4px!important;
+  box-shadow:none!important;
+  background:#287eb8!important;
+  border:1px solid #287eb8!important;
+  color:#fff!important;
+}
+.button.light,.light,.button.secondary,.secondary{
+  border-radius:4px!important;
+  box-shadow:none!important;
+}
+.home-hero h1 span{color:#287eb8!important}
+.home-hero-kicker,.home-service-card h3,.home-service-card span,
+.home-value strong,.home-hero-image-caption strong{color:#287eb8!important}
+.home-service-card,.home-hero-image-caption,.home-service-card img{
+  border-radius:4px!important;
+  box-shadow:none!important;
+}
+.home-service-card{border-color:#d9eaf5!important}
+.home-service-card:hover{transform:none!important;border-color:#83c9f4!important}
+.home-hero-image-caption{background:rgba(255,255,255,.96)!important}
+.home-cta{background:#236b9d!important}
+.home-cta .button.light{background:#fff!important;color:#236b9d!important}
+.digital-page-hero .button,.digital-page-section .button{margin-top:12px}
+.digital-page-hero h1,.digital-page-section h2{color:#243746!important}
+.digital-page-section{border-color:#d9eaf5!important}
+.digital-service-list article{border-color:#d9eaf5!important}
+.digital-service-list article>span{color:#287eb8!important}
+.faq-list details{border-color:#d9eaf5!important;border-radius:0!important;box-shadow:none!important}
+.faq-list summary{color:#243746!important}
+.standalone-form,.request-selection-summary,.standalone-form input,
+.standalone-form select,.standalone-form textarea{
+  border-radius:4px!important;
+  box-shadow:none!important;
+}
+.standalone-form{border:1px solid #d9eaf5!important}
+.standalone-form input:focus,.standalone-form select:focus,.standalone-form textarea:focus{
+  border-color:#287eb8!important;outline:2px solid rgba(40,126,184,.12)!important;
+}
+.standalone-form-heading h1,.standalone-form-heading h2{font-family:Inter,sans-serif!important;color:#243746!important}
+.standalone-footer{background:#236b9d!important}
+.whatsapp-float{border-radius:4px!important;box-shadow:none!important}
+@media(max-width:760px){
+  .nav{gap:12px}
+  .nav nav{gap:12px}
+  .nav nav a{font-size:.78rem}
+  .nav-cta{padding:9px 12px!important}
+}
