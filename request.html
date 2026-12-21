@@ -152,7 +152,8 @@
       ["When needed", document.getElementById("customer-when").value],
       ["Request details", detailField.value.trim()]
     ];
-    const chosenService = serviceField.value || "a service";\n    const message = "Hi Pequlieer, I’d like to enquire about " + chosenService + ".\n\n" + fields.filter(item => item[1]).map(item => item[0] + ": " + item[1]).join("\n");
+    const chosenService = serviceField.value || "a service";
+    const message = "Hi Pequlieer, I’d like to enquire about " + chosenService + ".\n\n" + fields.filter(item => item[1]).map(item => item[0] + ": " + item[1]).join("\n");
     const url = "https://wa.me/27681226185?text=" + encodeURIComponent(message);
     const fallback = document.getElementById("customer-whatsapp-fallback");
     fallback.href = url;
