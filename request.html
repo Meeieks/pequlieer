@@ -11,8 +11,8 @@
 <meta property="og:title" content="Make an Enquiry | Pequlieer">
 <meta property="og:description" content="Tell Pequlieer what service you are interested in. We’ll discuss your requirements and the next steps with you.">
 <meta property="og:url" content="https://pequlieer.co.za/request.html">
-<title>Request a Service | Pequlieer</title>
-<link rel="stylesheet" href="style.css?v=20261213-no-service-arrows">
+<title>Make an Enquiry | Pequlieer</title>
+<link rel="stylesheet" href="style.css?v=20261221-finished-refresh">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
 <body class="standalone-page">
@@ -37,7 +37,7 @@
             <strong id="request-selection-title">Choose a service category</strong>
             <span id="request-selection-description">Your selected service will appear here.</span>
           </div>
-          <a href="index.html#browse-services" class="request-change-link">Change</a>
+          <a href="#customer-service" class="request-change-link">Change</a>
         </div>
         <label for="customer-name">Your name *</label>
         <input id="customer-name" name="Name" type="text" placeholder="Enter your name" autocomplete="name" required>
@@ -45,8 +45,8 @@
         <input id="customer-phone" name="Phone" type="tel" placeholder="e.g. 071 234 5678" autocomplete="tel" required>
         <label for="customer-email">Email address <span>(optional)</span></label>
         <input id="customer-email" name="Email" type="email" placeholder="you@example.com" autocomplete="email">
-        <label for="customer-area">Your area in or around Cape Town *</label>
-        <input id="customer-area" name="Area" type="text" placeholder="e.g. Bellville, Parow, Claremont" autocomplete="address-level2" required>
+        <label for="customer-area">Your location or area *</label>
+        <input id="customer-area" name="Area" type="text" placeholder="e.g. Bellville, Cape Town CBD, or where you're staying" autocomplete="address-level2" required>
         <label for="customer-service">Service category *</label>
         <select id="customer-service" name="Service category" required>
           <option value="">Choose a category</option>
@@ -72,7 +72,7 @@
         </select>
         <label for="customer-details">Tell us a little more *</label>
         <textarea id="customer-details" name="Request details" rows="5" placeholder="What needs to be done? Include useful details such as the size of the job, what is wrong, or any specific requirements." required></textarea>
-        <button class="button primary full" type="submit">Continue to WhatsApp</button>
+        <button class="button primary full" type="submit">Prepare WhatsApp Enquiry</button>
         <p class="form-note">Review your prepared message in WhatsApp and press <strong>Send</strong> to submit your enquiry.</p>
         <p id="customer-form-status" class="standalone-status" aria-live="polite" aria-atomic="true"></p>
         <a id="customer-whatsapp-fallback" class="standalone-status whatsapp-fallback-link" href="#" target="_blank" rel="noopener noreferrer" hidden>Open your prepared WhatsApp message</a>
@@ -131,7 +131,7 @@
     else if(initialRequest) detailField.value = initialRequest;
     else if(search) detailField.value = "I’m looking for: " + search;
     else if(specific && service) detailField.value = "I’m looking for " + specific + " under " + service + ".";
-    else if(service) detailField.value = "I’d like help finding a service in the " + service + " category.";
+    else if(service) detailField.value = "I’d like to enquire about " + service + " service.";
   }
 
   updateSelectionSummary();
@@ -152,12 +152,12 @@
       ["When needed", document.getElementById("customer-when").value],
       ["Request details", detailField.value.trim()]
     ];
-    const message = "Hi Pequlieer, I’d like to enquire about a service.\n\n" + fields.filter(item => item[1]).map(item => item[0] + ": " + item[1]).join("\n");
+    const chosenService = serviceField.value || "a service";\n    const message = "Hi Pequlieer, I’d like to enquire about " + chosenService + ".\n\n" + fields.filter(item => item[1]).map(item => item[0] + ": " + item[1]).join("\n");
     const url = "https://wa.me/27681226185?text=" + encodeURIComponent(message);
     const fallback = document.getElementById("customer-whatsapp-fallback");
     fallback.href = url;
     fallback.hidden = false;
-    document.getElementById("customer-form-status").textContent = "WhatsApp should open with your prepared message. If it does not, use the link below. Your details are only sent when you press Send in WhatsApp.";
+    document.getElementById("customer-form-status").textContent = "WhatsApp should open with your prepared message. If it does not, use the link below. Your enquiry is only sent when you press Send in WhatsApp.";
     window.open(url, "_blank", "noopener,noreferrer");
   });
 })();
