@@ -14,6 +14,17 @@
 <title>Make an Enquiry | Pequlieer</title>
 <link rel="stylesheet" href="style.css?v=20261222-seo-pillars">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+<style>
+.service-specific-fields{margin:18px 0 8px;padding:18px;border:1px solid #d9eaf5;background:#f8fcff}
+.service-specific-fields[hidden]{display:none}
+.service-fields-heading{display:flex;flex-direction:column;gap:4px;margin-bottom:14px}
+.service-fields-heading strong{color:#236b9d;font-size:.98rem}
+.service-fields-heading span{color:#62798a;font-size:.84rem;line-height:1.5}
+.service-specific-fields label{display:block;margin-top:14px}
+.service-specific-fields input,.service-specific-fields select{width:100%;margin-top:7px}
+@media(max-width:600px){.service-specific-fields{padding:14px}}
+</style>
 </head>
 <body class="standalone-page">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -54,18 +65,10 @@
           <option>Events &amp; Catering Services in Cape Town</option>
           <option>Cape Town Tours &amp; Visitor Experiences</option>
           <option>Digital &amp; Business Services in Cape Town</option>
-          <option>Cleaning Services in Cape Town</option>
-          <option>Moving Services in Cape Town</option>
-          <option>Digital & Business Support</option>
-          <option>English Tutoring in Cape Town</option>
-          <option>Catering Services in Cape Town</option>
-          <option>Event Services &amp; Décor in Cape Town</option>
-          <option>Babysitting &amp; Childcare Services in Cape Town</option>
-          <option>Cape Town Tours &amp; Cultural Experiences</option>
-          <option>Something Else</option>
         </select>
         <label for="customer-specific">Specific service <span>(if known)</span></label>
         <input id="customer-specific" name="Specific service" type="text" placeholder="e.g. deep cleaning, furniture moving, event décor, website design">
+        <div id="service-specific-fields" class="service-specific-fields" aria-live="polite"></div>
         <label for="customer-when">When do you need it?</label>
         <select id="customer-when" name="When needed">
           <option value="">Choose timing (optional)</option>
@@ -75,7 +78,7 @@
           <option>Just planning / no fixed date</option>
         </select>
         <label for="customer-details">Tell us a little more *</label>
-        <textarea id="customer-details" name="Request details" rows="5" placeholder="What needs to be done? Include useful details such as the size of the job, what is wrong, or any specific requirements." required></textarea>
+        <textarea id="customer-details" name="Request details" rows="5" placeholder="What do you need help with? Include any details that will help us understand the request." required></textarea>
         <button class="button primary full" type="submit">Prepare WhatsApp Enquiry</button>
         <p class="form-note">Review your prepared message in WhatsApp and press <strong>Send</strong> to submit your enquiry.</p>
         <p id="customer-form-status" class="standalone-status" aria-live="polite" aria-atomic="true"></p>
@@ -101,16 +104,66 @@
   const summaryDescription = document.getElementById("request-selection-description");
   const summaryLabel = document.getElementById("request-selection-label");
   const summary = document.getElementById("request-selection-summary");
+  const extraFields = document.getElementById("service-specific-fields");
 
+  const fieldSets = {
+    home: `
+      <div class="service-fields-heading"><strong>A few details about the job</strong><span>These help us understand the size and scope.</span></div>
+      <label for="job-type">What do you need? <span>(optional)</span></label>
+      <select id="job-type" name="Job type"><option value="">Choose a service</option><option>Residential cleaning</option><option>Deep cleaning</option><option>Move-in / move-out cleaning</option><option>Household moving</option><option>Furniture transport</option><option>Cleaning and moving</option><option>Not sure yet</option></select>
+      <label for="property-type">Property or load details <span>(optional)</span></label>
+      <input id="property-type" name="Property or load details" type="text" placeholder="e.g. 2-bedroom flat, house, or a few furniture items">
+      <label for="move-route">Moving from and to <span>(if moving)</span></label>
+      <input id="move-route" name="Moving route" type="text" placeholder="e.g. from Claremont to Durbanville">
+    `,
+    events: `
+      <div class="service-fields-heading"><strong>Tell us about your event</strong><span>So we can understand what needs to be arranged.</span></div>
+      <label for="event-type">What type of event? <span>(optional)</span></label>
+      <input id="event-type" name="Event type" type="text" placeholder="e.g. birthday, wedding, meeting or year-end function">
+      <label for="event-date">Event date <span>(if known)</span></label>
+      <input id="event-date" name="Event date" type="date">
+      <label for="guest-count">Approximate number of guests <span>(optional)</span></label>
+      <input id="guest-count" name="Approximate guests" type="number" min="1" max="10000" placeholder="e.g. 40">
+      <label for="event-needs">What are you interested in? <span>(optional)</span></label>
+      <select id="event-needs" name="Event requirements"><option value="">Choose what you need</option><option>Catering</option><option>Décor and setup</option><option>Catering and décor</option><option>Help planning the event</option><option>Not sure yet</option></select>
+    `,
+    tourism: `
+      <div class="service-fields-heading"><strong>Plan your Cape Town experience</strong><span>Share a little about your visit and interests.</span></div>
+      <label for="visit-date">Preferred date <span>(if known)</span></label>
+      <input id="visit-date" name="Preferred experience date" type="date">
+      <label for="group-size">How many people? <span>(optional)</span></label>
+      <input id="group-size" name="Group size" type="number" min="1" max="1000" placeholder="e.g. 3">
+      <label for="tour-interests">What would you like to experience? <span>(optional)</span></label>
+      <input id="tour-interests" name="Experience interests" type="text" placeholder="e.g. city highlights, nature, culture, food or a custom day out">
+    `,
+    digital: `
+      <div class="service-fields-heading"><strong>Tell us about your business or project</strong><span>This helps us understand the outcome you are looking for.</span></div>
+      <label for="business-name">Business or organisation name <span>(optional)</span></label>
+      <input id="business-name" name="Business name" type="text" placeholder="Your business name">
+      <label for="digital-need">What do you need help with? <span>(optional)</span></label>
+      <select id="digital-need" name="Digital service"><option value="">Choose a service</option><option>Website design</option><option>Social media management</option><option>Digital marketing</option><option>Marketing materials</option><option>More than one of these</option><option>Not sure yet</option></select>
+      <label for="website-url">Current website or social page <span>(optional)</span></label>
+      <input id="website-url" name="Current website or social page" type="url" placeholder="https://">
+      <label for="business-goal">What would you like to achieve? <span>(optional)</span></label>
+      <input id="business-goal" name="Business goal" type="text" placeholder="e.g. get more enquiries, improve visibility or launch a website">
+    `
+  };
+
+  function categoryKey(value){
+    const v = value.toLowerCase();
+    if(v.includes("home care") || v.includes("moving")) return "home";
+    if(v.includes("events") || v.includes("catering")) return "events";
+    if(v.includes("tour") || v.includes("visitor")) return "tourism";
+    if(v.includes("digital") || v.includes("business")) return "digital";
+    return "";
+  }
   function updateSelectionSummary(){
     const selectedCategory = serviceField.value.trim();
     const selectedSpecific = specificField.value.trim();
     if(selectedCategory || selectedSpecific){
       summaryLabel.textContent = "YOUR SELECTION";
       summaryTitle.textContent = selectedSpecific || selectedCategory;
-      summaryDescription.textContent = selectedSpecific && selectedCategory
-        ? selectedCategory + " · Your request details are below."
-        : "Complete the details below to continue.";
+      summaryDescription.textContent = selectedSpecific && selectedCategory ? selectedCategory + " · Your request details are below." : "Complete the details below to continue.";
       summary.classList.add("has-selection");
     }else{
       summaryLabel.textContent = "STEP 1";
@@ -119,17 +172,16 @@
       summary.classList.remove("has-selection");
     }
   }
-
-  if(service && serviceField){
-    const match = Array.from(serviceField.options).find(option =>
-      option.value.toLowerCase() === service.toLowerCase() ||
-      option.text.toLowerCase() === service.toLowerCase()
-    );
+  function updateServiceFields(){
+    const key = categoryKey(serviceField.value);
+    extraFields.innerHTML = fieldSets[key] || "";
+    extraFields.hidden = !key;
+  }
+  if(service){
+    const match = Array.from(serviceField.options).find(option => option.value.toLowerCase() === service.toLowerCase() || option.text.toLowerCase() === service.toLowerCase());
     if(match) serviceField.value = match.value;
   }
-
   if(specificField && specific) specificField.value = specific;
-
   if(detailField){
     if(initialRequest && search) detailField.value = initialRequest + "\n\nMore specifically, I’m looking for: " + search;
     else if(initialRequest) detailField.value = initialRequest;
@@ -137,33 +189,31 @@
     else if(specific && service) detailField.value = "I’m looking for " + specific + " under " + service + ".";
     else if(service) detailField.value = "I’d like to enquire about " + service + ".";
   }
-
   updateSelectionSummary();
-  serviceField.addEventListener("change",updateSelectionSummary);
+  updateServiceFields();
+  serviceField.addEventListener("change",function(){updateSelectionSummary();updateServiceFields();});
   specificField.addEventListener("input",updateSelectionSummary);
 
-  document.getElementById("customer-request-form").addEventListener("submit", function(event){
+  document.getElementById("customer-request-form").addEventListener("submit",function(event){
     event.preventDefault();
     const form = event.currentTarget;
     if(!form.reportValidity()) return;
-    const fields = [
-      ["Name", document.getElementById("customer-name").value.trim()],
-      ["Phone / WhatsApp", document.getElementById("customer-phone").value.trim()],
-      ["Email", document.getElementById("customer-email").value.trim()],
-      ["Area", document.getElementById("customer-area").value.trim()],
-      ["Service category", serviceField.value],
-      ["Specific service", specificField.value.trim()],
-      ["When needed", document.getElementById("customer-when").value],
-      ["Request details", detailField.value.trim()]
-    ];
+    const ids = ["customer-name","customer-phone","customer-email","customer-area","customer-service","customer-specific","customer-when","customer-details"];
+    const fields = ids.map(id => {
+      const el = document.getElementById(id);
+      return [el.labels && el.labels[0] ? el.labels[0].textContent.replace(/\s*\(.*?\)/g,"").replace("*","").trim() : el.name,el.value.trim()];
+    });
+    extraFields.querySelectorAll("input,select,textarea").forEach(el => {
+      if(el.value.trim()) fields.push([el.name,el.value.trim()]);
+    });
     const chosenService = serviceField.value || "a service";
     const message = "Hi Pequlieer, I’d like to enquire about " + chosenService + ".\n\n" + fields.filter(item => item[1]).map(item => item[0] + ": " + item[1]).join("\n");
     const url = "https://wa.me/27681226185?text=" + encodeURIComponent(message);
     const fallback = document.getElementById("customer-whatsapp-fallback");
     fallback.href = url;
     fallback.hidden = false;
-    document.getElementById("customer-form-status").textContent = "WhatsApp should open with your prepared message. If it does not, use the link below. Your enquiry is only sent when you press Send in WhatsApp.";
-    window.open(url, "_blank", "noopener,noreferrer");
+    document.getElementById("customer-form-status").textContent = "WhatsApp should open with your prepared message. Check the details and press Send to submit your enquiry.";
+    window.open(url,"_blank","noopener,noreferrer");
   });
 })();
 </script>
