@@ -1,274 +1,126 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-ZA">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Get practical services arranged in Cape Town with dedicated support from Pequlieer. One point of contact for home, business, learning and event services.">
+<meta name="description" content="Pequlieer is a family-owned multi-service business in Cape Town, offering tourism, moving, catering, events, digital services, tutoring, cleaning and childcare.">
 <meta name="theme-color" content="#f8fcff">
 <link rel="canonical" href="https://pequlieer.co.za/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pequlieer">
-<meta property="og:title" content="Pequlieer | A Dedicated Team Helping You Get Things Done">
-<meta property="og:description" content="A dedicated Pequlieer team helps you navigate service enquiries, arrangements and next steps across Cape Town.">
+<meta property="og:title" content="Pequlieer | A Family-Owned Multi-Service Business in Cape Town">
+<meta property="og:description" content="A family of services. A world of possibilities. Explore practical services for homes, businesses, visitors and special occasions in Cape Town.">
 <meta property="og:url" content="https://pequlieer.co.za/">
 <meta name="twitter:card" content="summary">
-<title>Pequlieer | Your Dedicated Service Support Team</title>
-<link rel="stylesheet" href="style.css?v=20261214-inter-font">
-<style>
-/* Keep the homepage hero clean white without changing any other section. */
-.hero { background: #fff !important; }
-</style>
+<title>Pequlieer | Family-Owned Multi-Service Business in Cape Town</title>
+<link rel="stylesheet" href="style.css?v=20261221-family-business">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+.home-hero{padding:clamp(76px,10vw,132px) 0 86px;background:linear-gradient(115deg,#f8fcff 0%,#eaf6fd 58%,#fff 100%)}
+.home-hero-inner{width:min(1160px,calc(100% - 40px));margin:auto;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.home-hero-copy{max-width:700px}.home-hero h1{font-size:clamp(2.8rem,6vw,5.2rem);line-height:1.02;letter-spacing:-.055em;margin:16px 0 22px;color:#243746}
+.home-hero h1 span{color:#e63946}.home-hero-copy>p{font-size:1.12rem;line-height:1.8;color:#526779;max-width:650px}
+.home-hero-kicker{font-size:.78rem;font-weight:700;letter-spacing:.15em;color:#287eb8}
+.home-hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.home-hero-image{position:relative;min-height:420px;border-radius:18px;overflow:hidden;background:#dceefa}
+.home-hero-image img{width:100%;height:100%;min-height:420px;object-fit:cover;display:block}
+.home-hero-image-caption{position:absolute;left:22px;right:22px;bottom:22px;background:rgba(255,255,255,.94);padding:20px 22px;border-radius:10px}
+.home-hero-image-caption strong{display:block;color:#287eb8;font-size:1.2rem;margin-bottom:5px}.home-hero-image-caption span{color:#526779;font-size:.9rem;line-height:1.5}
+.home-section{padding:82px 0}.home-section-inner{width:min(1160px,calc(100% - 40px));margin:auto}
+.home-section-heading{max-width:760px;margin-bottom:34px}.home-section-heading h2{font-size:clamp(2rem,4vw,3.25rem);line-height:1.1;letter-spacing:-.04em;margin:10px 0 14px;color:#243746}
+.home-section-heading p:last-child{color:#526779;line-height:1.75;font-size:1.02rem}
+.home-services{background:#eaf6fd}.home-service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.home-service-card{display:flex;flex-direction:column;text-decoration:none;background:#fff;border:1px solid #d9eaf5;border-radius:12px;overflow:hidden;color:#243746;transition:transform .18s ease,border-color .18s ease}
+.home-service-card:hover{transform:translateY(-3px);border-color:#83c9f4}
+.home-service-card img{width:100%;height:190px;object-fit:cover;display:block}
+.home-service-card-copy{padding:20px 20px 22px;display:flex;flex:1;flex-direction:column}
+.home-service-card h3{font-size:1.12rem;color:#287eb8;margin:0 0 8px}.home-service-card p{font-size:.91rem;line-height:1.6;color:#526779;margin:0 0 16px}
+.home-service-card span{font-weight:700;color:#e63946;font-size:.88rem;margin-top:auto}
+.home-about{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:start}
+.home-about-copy{font-size:1.02rem;line-height:1.85;color:#526779}.home-about-copy p{margin:0 0 18px}
+.home-values{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.home-value{border-top:2px solid #83c9f4;padding-top:16px}.home-value strong{display:block;color:#287eb8;margin-bottom:6px}.home-value span{font-size:.9rem;line-height:1.55;color:#526779}
+.home-cta{background:#287eb8;color:#fff;padding:70px 0}.home-cta-inner{width:min(1160px,calc(100% - 40px));margin:auto;display:flex;justify-content:space-between;gap:30px;align-items:center}
+.home-cta h2{color:#fff;font-size:clamp(2rem,4vw,3.1rem);line-height:1.1;margin:0 0 12px}.home-cta p{color:#eaf6fd;line-height:1.65;margin:0;max-width:650px}
+.home-cta .button.light{white-space:nowrap}
+.home-faq{background:#eaf6fd}.home-faq .faq-list{max-width:850px}
+@media(max-width:850px){.home-hero-inner,.home-about{grid-template-columns:1fr;gap:32px}.home-hero-image,.home-hero-image img{min-height:320px}.home-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-cta-inner{align-items:flex-start;flex-direction:column}}
+@media(max-width:560px){.home-hero{padding:64px 0}.home-hero-inner,.home-section-inner,.home-cta-inner{width:min(100% - 28px,1160px)}.home-service-grid{grid-template-columns:1fr;gap:14px}.home-service-card img{height:190px}.home-values{grid-template-columns:1fr;gap:20px}.home-hero-image,.home-hero-image img{min-height:260px}}
+</style>
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "@id": "https://pequlieer.co.za/#organization",
-  "name": "Pequlieer",
-  "url": "https://pequlieer.co.za/",
-  "description": "Pequlieer offers and manages practical services in Cape Town, including home assistance, moving help, tutoring, events, catering, decor, childcare, business websites, digital support and visitor experiences.",
-  "areaServed": {
-    "@type": "City",
-    "name": "Cape Town",
-    "containedInPlace": {
-      "@type": "AdministrativeArea",
-      "name": "Western Cape, South Africa"
-    }
-  },
-  "contactPoint": {
-    "@type": "ContactPoint",
-    "telephone": "+27-68-122-6185",
-    "contactType": "customer enquiries",
-    "availableLanguage": "English"
-  }
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "@id":"https://pequlieer.co.za/#organization",
+  "name":"Pequlieer",
+  "url":"https://pequlieer.co.za/",
+  "description":"An independent family-owned multi-service business serving Cape Town across tourism, moving, catering, events, digital services, education and lifestyle services.",
+  "areaServed":{"@type":"City","name":"Cape Town"},
+  "contactPoint":{"@type":"ContactPoint","telephone":"+27-68-122-6185","contactType":"customer enquiries","availableLanguage":["English"]}
 }
 </script>
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "@id": "https://pequlieer.co.za/#website",
-  "url": "https://pequlieer.co.za/",
-  "name": "Pequlieer",
-  "publisher": {"@id": "https://pequlieer.co.za/#organization"},
-  "inLanguage": "en-ZA"
-}
+{"@context":"https://schema.org","@type":"WebSite","@id":"https://pequlieer.co.za/#website","url":"https://pequlieer.co.za/","name":"Pequlieer","publisher":{"@id":"https://pequlieer.co.za/#organization"},"inLanguage":"en-ZA"}
 </script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
-<div class="floating-shape shape-one" aria-hidden="true"></div>
-<div class="floating-shape shape-two" aria-hidden="true"></div>
-<header class="site-header">
-  <div class="nav">
-    <a class="brand" href="#home" aria-label="Pequlieer home">PEQULIEER</a>
-    <nav aria-label="Main navigation"><a href="#browse-services">Browse Services</a><a href="#digital-support">Digital Support</a><a href="#faq">FAQ</a><a href="join.html">For Providers</a></nav>
-    <a class="nav-cta" href="#browse-services">Find a Service</a>
-  </div>
-</header>
+<header class="site-header"><div class="nav">
+<a class="brand" href="#home" aria-label="Pequlieer home">PEQULIEER</a>
+<nav aria-label="Main navigation"><a href="#services">Our Services</a><a href="#about">About Us</a><a href="#faq">FAQ</a></nav>
+<a class="nav-cta" href="request.html">Make an Enquiry</a>
+</div></header>
 <main id="main-content" tabindex="-1">
-<section id="home" class="hero"><div class="hero-inner market-hero-layout">
-  <div class="market-hero-copy">
-    <div class="hero-kicker">LOCAL SERVICES <span>•</span> CAPE TOWN</div>
-    <h1>Whatever you need,<br><span>we’re here to help.</span></h1>
-    <p class="hero-copy">From everyday assistance to business and event services, our dedicated team is ready to guide you, coordinate the details and help make the arrangements simpler. One point of contact, from your first enquiry onwards.</p>
-        <div class="hero-actions"><a class="button primary" href="#browse-services">Browse Services</a><a class="button light" href="request.html">Tell Us What You Need</a></div>
-  </div>
-  <aside class="hero-photo-feature" aria-label="Practical help from local people">
-    <img src="https://images.pexels.com/photos/8292804/pexels-photo-8292804.jpeg?auto=compress&cs=tinysrgb&w=1200" width="1200" height="800" fetchpriority="high" decoding="async" alt="A professional welcoming a client at a home entrance">
-    <div class="hero-photo-caption"><span class="hero-photo-label">PERSONAL SUPPORT. ONE POINT OF CONTACT.</span><h2>A dedicated team,<br>ready to help.</h2><p>Tell us what you need. We’ll listen, guide you through the details and coordinate the next steps with you.</p><a href="#browse-services">Explore services </a></div>
-  </aside>
+<section class="home-hero" id="home"><div class="home-hero-inner">
+<div class="home-hero-copy">
+<p class="home-hero-kicker">FAMILY-OWNED · CAPE TOWN, SOUTH AFRICA</p>
+<h1>A family of services.<br><span>A world of possibilities.</span></h1>
+<p>Pequlieer is an independent, family-owned business bringing together a growing range of services for individuals, families, visitors and businesses. From moving and tourism to catering, events, digital services and learning support, we're building one business with many ways to help.</p>
+<div class="home-hero-actions"><a class="button primary" href="#services">Explore Our Services</a><a class="button light" href="request.html">Make an Enquiry</a></div>
+</div>
+<div class="home-hero-image">
+<img src="https://images.pexels.com/photos/8292804/pexels-photo-8292804.jpeg?auto=compress&cs=tinysrgb&w=1200" width="1200" height="800" fetchpriority="high" decoding="async" alt="A professional welcoming a customer">
+<div class="home-hero-image-caption"><strong>Different skills. One shared ambition.</strong><span>A growing Cape Town business with a personal approach and a broad range of services.</span></div>
+</div>
 </div></section>
 
-<section class="popular section" id="browse-services"><div class="wide">
-  <div class="browse-heading"><div><p class="eyebrow">BROWSE CATEGORIES</p><h2>What do you need help with?</h2><p class="section-intro">Choose the service you need. Our team will help you understand the options, discuss the details and coordinate the arrangements.</p></div><a class="browse-all" href="request.html">Not sure what to choose? Ask us </a></div>
-  <div class="popular-grid">
-    <a class="popular-card" href="#category-services-panel" aria-expanded="false" aria-controls="category-services-panel" data-service="Cleaning & Household Assistance" data-request="I need cleaning or household assistance." data-keywords="cleaning cleaner house cleaning household deep clean move-in move-out organisation organizing organising tidy home domestic help">
-      <img class="popular-card-image" width="900" height="600" decoding="async" src="https://images.pexels.com/photos/6196692/pexels-photo-6196692.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Professional cleaners working in a modern home" loading="lazy"><span class="popular-card-copy"><strong>Cleaning & Household Assistance</strong><small>General cleaning, deep cleaning, household organisation</small></span><span class="popular-arrow" aria-hidden="true">＋</span>
-    </a>
-    <a class="popular-card" href="#category-services-panel" aria-expanded="false" aria-controls="category-services-panel" data-service="Moving & Furniture Help" data-request="I need help with moving or furniture transport." data-keywords="moving mover removals furniture lifting loading unloading packing unpacking home move office move transport">
-      <img class="popular-card-image" width="900" height="600" decoding="async" src="https://images.pexels.com/photos/7464495/pexels-photo-7464495.jpeg?auto=compress&cs=tinysrgb&w=900" alt="People helping each other move into a new home" loading="lazy"><span class="popular-card-copy"><strong>Moving & Furniture Help</strong><small>Moving assistance, packing and furniture moving</small></span><span class="popular-arrow" aria-hidden="true">＋</span>
-    </a>
-    <a class="popular-card" href="#category-services-panel" aria-expanded="false" aria-controls="category-services-panel" data-service="Digital & Business Support" data-request="I need website or digital support for a business." data-keywords="website web design website updates maintenance social media captions posts online presence business website digital support graphic design flyers posters brochures business cards printing menus stationery">
-      <img class="popular-card-image" width="900" height="600" decoding="async" src="https://images.pexels.com/photos/5428715/pexels-photo-5428715.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Creative professional working on a laptop" loading="lazy"><span class="popular-card-copy"><strong>Digital & Business Support</strong><small>Websites, social media, business design and print support</small></span><span class="popular-arrow" aria-hidden="true">＋</span>
-    </a>
-    <a class="popular-card" href="#category-services-panel" aria-expanded="false" aria-controls="category-services-panel" data-service="English Tutoring & Learning Support" data-request="I need English tutoring or learning support." data-keywords="education tutoring tutor english language adult learning homework reading writing spelling grammar comprehension exam school learner">
-      <img class="popular-card-image" width="900" height="600" decoding="async" src="https://images.pexels.com/photos/5940703/pexels-photo-5940703.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Tutor helping a student prepare for exams" loading="lazy"><span class="popular-card-copy"><strong>English Tutoring & Learning Support</strong><small>English lessons, homework and exam preparation</small></span><span class="popular-arrow" aria-hidden="true">＋</span>
-    </a>
-    <a class="popular-card" href="#category-services-panel" aria-expanded="false" aria-controls="category-services-panel" data-service="Events, Catering & Decor" data-request="I need catering, event decor or setup." data-keywords="event events catering caterer food preparation party wedding birthday setup decoration decor styling combined package">
-      <img class="popular-card-image" width="900" height="600" decoding="async" src="assets/Elegant%20Striped%20Table%20Setting.png" alt="Buffet service with food and friendly catering staff" loading="lazy"><span class="popular-card-copy"><strong>Events, Catering & Decor</strong><small>Catering, decor, setup and combined packages</small></span><span class="popular-arrow" aria-hidden="true">＋</span>
-    </a>
-    <a class="popular-card" href="#category-services-panel" aria-expanded="false" aria-controls="category-services-panel" data-service="Babysitting & Childcare" data-request="I need babysitting or childcare." data-keywords="family childcare child care babysitting babysitter children child supervision">
-      <img class="popular-card-image" width="900" height="600" decoding="async" src="https://images.pexels.com/photos/5691816/pexels-photo-5691816.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Adult spending time playing with children indoors" loading="lazy"><span class="popular-card-copy"><strong>Babysitting & Childcare</strong><small>Babysitting and agreed childcare support</small></span><span class="popular-arrow" aria-hidden="true">＋</span>
-    </a>
-    <a class="popular-card" href="#category-services-panel" aria-expanded="false" aria-controls="category-services-panel" data-service="Cape Town Tours & Cultural Experiences" data-request="I am visiting Cape Town and would like to experience local culture, food, heritage or explore with a local guide." data-keywords="tourism tourist visitors visitor tour guide guided tours Cape Town cultural culture heritage history local traditions food markets arts crafts neighbourhood community experiences sightseeing itinerary trip planning attractions travel local activities">
-      <img class="popular-card-image" width="900" height="600" decoding="async" src="https://images.pexels.com/photos/2327285/pexels-photo-2327285.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Table Mountain and Cape Town landscape" loading="lazy"><span class="popular-card-copy"><strong>Cape Town Tours & Cultural Experiences</strong><small>Local stories, food, heritage and cultural experiences</small></span><span class="popular-arrow" aria-hidden="true">＋</span>
-    </a>
-    <a class="popular-card" href="#category-services-panel" aria-expanded="false" aria-controls="category-services-panel" data-service="Something Else" data-request="I need a service that isn't listed." data-keywords="other something else not listed anything different unsure">
-      <img class="popular-card-image" width="900" height="600" decoding="async" src="https://images.pexels.com/photos/7641863/pexels-photo-7641863.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Customer speaking with a service professional" loading="lazy"><span class="popular-card-copy"><strong>Something Else</strong><small>Tell us what you have in mind</small></span><span class="popular-arrow" aria-hidden="true">＋</span>
-    </a>
-  </div>
-  <section class="category-services-panel" id="category-services-panel" aria-labelledby="category-services-title" hidden>
-    <div class="category-services-heading">
-      <div><h3 id="category-services-title" tabindex="-1">Services in this category</h3></div>
-      <button class="category-services-close" id="category-services-close" type="button" aria-label="Close service list">×</button>
-    </div>
-    <div class="category-service-links" id="category-service-links"></div>
-  </section>
-  <div class="category-cta-row"><p>Can’t find the right category? Tell us in your own words.</p><a class="button primary" href="request.html">Make a request</a></div>
-</div></section>
+<section class="home-section home-services" id="services"><div class="home-section-inner">
+<div class="home-section-heading"><p class="eyebrow">OUR SERVICES</p><h2>What can we help you with?</h2><p>Explore our service areas and choose the one that fits what you need. Each service has its own information and enquiry page, so you can find the details that matter to you.</p></div>
+<div class="home-service-grid">
+<a class="home-service-card" href="cape-town-experiences.html"><img src="https://images.pexels.com/photos/2327285/pexels-photo-2327285.jpeg?auto=compress&cs=tinysrgb&w=900" width="900" height="600" loading="lazy" alt="Cape Town and Table Mountain"><div class="home-service-card-copy"><h3>Tourism & Cape Town Experiences</h3><p>Explore local tours, visitor experiences, sightseeing, food, culture and heritage.</p><span>Explore tourism services</span></div></a>
+<a class="home-service-card" href="moving-services.html"><img src="https://images.pexels.com/photos/7464495/pexels-photo-7464495.jpeg?auto=compress&cs=tinysrgb&w=900" width="900" height="600" loading="lazy" alt="People moving belongings into a home"><div class="home-service-card-copy"><h3>Moving Services</h3><p>Moving support and furniture transport for households and small businesses.</p><span>Explore moving services</span></div></a>
+<a class="home-service-card" href="catering-services.html"><img src="assets/Elegant%20Striped%20Table%20Setting.png" width="900" height="600" loading="lazy" alt="A table prepared for a catered event"><div class="home-service-card-copy"><h3>Catering</h3><p>Food for family celebrations, gatherings and business occasions.</p><span>Explore catering</span></div></a>
+<a class="home-service-card" href="event-services.html"><img src="https://images.pexels.com/photos/169198/pexels-photo-169198.jpeg?auto=compress&cs=tinysrgb&w=900" width="900" height="600" loading="lazy" alt="Decorated event table"><div class="home-service-card-copy"><h3>Events & Décor</h3><p>Event styling, décor and setup for celebrations and special occasions.</p><span>Explore event services</span></div></a>
+<a class="home-service-card" href="digital-services.html"><img src="https://images.pexels.com/photos/5428715/pexels-photo-5428715.jpeg?auto=compress&cs=tinysrgb&w=900" width="900" height="600" loading="lazy" alt="Creative professional working on a laptop"><div class="home-service-card-copy"><h3>Digital & Business Services</h3><p>Website design, social media support and business marketing materials.</p><span>Explore digital services</span></div></a>
+<a class="home-service-card" href="tutoring-services.html"><img src="https://images.pexels.com/photos/5940703/pexels-photo-5940703.jpeg?auto=compress&cs=tinysrgb&w=900" width="900" height="600" loading="lazy" alt="Tutor supporting a learner"><div class="home-service-card-copy"><h3>English Tutoring</h3><p>English lessons and learning support for school learners and adults.</p><span>Explore tutoring</span></div></a>
+<a class="home-service-card" href="cleaning-services.html"><img src="https://images.pexels.com/photos/6196692/pexels-photo-6196692.jpeg?auto=compress&cs=tinysrgb&w=900" width="900" height="600" loading="lazy" alt="Cleaning a home"><div class="home-service-card-copy"><h3>Cleaning Services</h3><p>Home cleaning, deep cleaning and move-in or move-out cleaning enquiries.</p><span>Explore cleaning services</span></div></a>
+<a class="home-service-card" href="babysitting-services.html"><img src="https://images.pexels.com/photos/5691816/pexels-photo-5691816.jpeg?auto=compress&cs=tinysrgb&w=900" width="900" height="600" loading="lazy" alt="Adult playing with children indoors"><div class="home-service-card-copy"><h3>Babysitting & Childcare</h3><p>Childcare support for families, with requirements discussed before booking.</p><span>Explore childcare</span></div></a>
+</div></div></section>
 
+<section class="home-section" id="about"><div class="home-section-inner home-about">
+<div><p class="eyebrow">ABOUT PEQULIEER</p><h2>A family-owned business with room to grow.</h2></div>
+<div class="home-about-copy">
+<p>Pequlieer is an independent family-owned business built around a simple idea: bring different skills, practical experience and a shared commitment to good service together under one growing brand.</p>
+<p>Our services span different parts of everyday life and business, from helping visitors experience Cape Town to supporting moves, events, learning and digital projects. Each service area has its own focus, and we're continuing to build the people, processes and capabilities behind the business.</p>
+<p>We believe customers should know what a service includes, who it is for and what it will cost before they make a decision. When you enquire, we take the time to understand what you need and explain the next steps clearly.</p>
+<div class="home-values"><div class="home-value"><strong>Family-owned</strong><span>Personal commitment and a shared ambition to build something lasting.</span></div><div class="home-value"><strong>Multiple service areas</strong><span>A growing business with distinct services for different customer needs.</span></div><div class="home-value"><strong>Clear communication</strong><span>Practical information, transparent expectations and straightforward enquiries.</span></div></div>
+</div></div></section>
 
+<section class="home-cta"><div class="home-cta-inner"><div><h2>Have something in mind?</h2><p>Tell us which service you need, where you're based and what you're looking for. We'll get back to you to discuss the details.</p></div><a class="button light" href="request.html">Enquire with Pequlieer</a></div></section>
 
-
-
-
-<section class="section visitor-experiences"><div class="wide digital-support-layout">
-  <div class="digital-support-intro">
-    <p class="eyebrow">FOR VISITORS TO CAPE TOWN</p>
-    <h2>Discover more than the usual sights.</h2>
-    <p>Interested in local food, markets, heritage, arts, neighbourhoods or exploring with a local guide? Tell us what you would like to experience and we can discuss possible arrangements.</p>
-    <a class="button primary" href="cape-town-experiences.html">Explore Cape Town Experiences</a>
-  </div>
-</div></section>
-
-
-
-
-
-
-<section class="audience section"><div class="wide"><p class="eyebrow">YOUR NEXT STEP</p><h2>Need a service—or interested in working with us?</h2><div class="audience-grid"><article><div class="audience-card-copy"><span>FOR CUSTOMERS</span><h3>I Need a Service</h3><p>Choose a service, tell us what you need and contact Pequlieer directly. We’ll discuss the requirements, quote and arrangements before a booking is confirmed.</p><a class="button primary" href="#browse-services">Browse Categories</a></div></article><article><div class="audience-card-copy"><span>FOR SERVICE PROVIDERS</span><h3>Partner with Pequlieer</h3><p>Have a skill or service to offer? Tell us about your experience and explore opportunities to work with us.</p><a class="button secondary" href="join.html">Become a Partner</a></div></article></div></div></section>
-
-<section id="digital-support" class="section digital-support"><div class="wide digital-support-layout">
-  <div class="digital-support-intro">
-    <p class="eyebrow">FOR SMALL BUSINESSES</p>
-    <h2>Need support presenting and promoting your business?</h2>
-    <p>Pequlieer helps small businesses build their online presence, create marketing materials and arrange practical print solutions—from websites and social media to business cards, flyers and brochures.</p>
-    <a class="button primary" href="digital-services.html">Explore Digital & Business Support</a>
-  </div>
-</div></section>
-
-<section class="about section"><div class="wide about-grid"><div><p class="eyebrow">ABOUT PEQULIEER</p><h2>Practical services, with one point of contact.</h2></div><div class="about-copy"><p>Pequlieer makes arranging practical services in Cape Town easier through dedicated, personal support. You deal directly with our team, who listen to what you need, help clarify the details, coordinate the arrangements and keep you informed. Where a service involves specialist skills or additional service professionals, our team helps coordinate those arrangements with you. Scope, availability, pricing and responsibilities are discussed before any booking is confirmed.</p></div><img class="about-image" src="https://images.pexels.com/photos/8293776/pexels-photo-8293776.jpeg?auto=compress&cs=tinysrgb&w=1000" width="1000" height="667" loading="lazy" decoding="async" alt="A professional discussing a home-related request with clients"></div></section>
-
-<section id="faq" class="section faq"><div class="wide"><p class="eyebrow">FAQ</p><h2>Questions? Start here.</h2><div class="faq-list"><details><summary>What services can I ask about?</summary><p>Pequlieer supports enquiries across cleaning and household assistance, moving and furniture help, small-business website and digital support, English tutoring, events, catering, decor, babysitting and childcare, and Cape Town tours and cultural experiences. Our team will help you clarify the service, requirements and arrangements. Scope, availability and pricing are discussed before you commit.</p></details><details><summary>Who will help me with my enquiry?</summary><p>You’ll be dealing directly with the Pequlieer team. We’re here to understand what you need, answer questions, guide you through the details and coordinate the arrangements. An enquiry is not a booking; the service, availability, price, timing and responsibilities are agreed with you before anything is confirmed.</p></details><details><summary>How are price and payment agreed?</summary><p>We discuss the work required, what is included, price, timing and delivery arrangements before you commit. Materials, travel, payment arrangements and any additional costs are clarified and agreed in advance. No booking is confirmed until you accept the agreed details.</p></details><details><summary>Can I partner with Pequlieer?</summary><p>Yes. If you have relevant skills and experience, use the For Providers page to tell us about your services and share examples of your work where available. We review expressions of interest individually; applying does not guarantee acceptance or work.</p></details></div></div></section>
+<section class="home-section home-faq" id="faq"><div class="home-section-inner"><div class="home-section-heading"><p class="eyebrow">FREQUENTLY ASKED QUESTIONS</p><h2>A few things you may want to know.</h2></div>
+<div class="faq-list">
+<details><summary>What is Pequlieer?</summary><p>Pequlieer is an independent, family-owned multi-service business based in Cape Town. We bring together a growing range of services under one brand.</p></details>
+<details><summary>Who are your services for?</summary><p>Our services are designed for individuals, families, visitors and businesses. Each service page explains the relevant offering and who it is intended for.</p></details>
+<details><summary>Where do you operate?</summary><p>Pequlieer is based in Cape Town. Service availability can depend on the type of service and your location, so include your suburb when you enquire.</p></details>
+<details><summary>How do I enquire?</summary><p>Visit the page for the service you need and use its enquiry button, or contact us directly on WhatsApp. We'll discuss your requirements, availability and pricing before a booking is confirmed.</p></details>
+<details><summary>How are prices confirmed?</summary><p>Pricing depends on the service and the details of the request. We explain the scope and price before you decide whether to proceed.</p></details>
+</div></div></section>
 </main>
-<footer id="contact"><div class="wide footer-grid"><div><a class="brand footer-brand" href="#home">PEQULIEER</a><p>A dedicated team. Practical help. One point of contact.</p></div><div><p class="footer-title">Explore</p><p><a href="#browse-services">Services</a></p><p><a href="#digital-support">Digital Support</a></p><p><a href="#faq">FAQ</a></p><p><a href="join.html">Partner with Pequlieer</a></p><p><a href="privacy.html">Privacy Notice</a></p></div><div><p class="footer-title">Contact</p><p>Cape Town · Services, arrangements & customer support</p><p><a href="https://wa.me/27681226185" target="_blank" rel="noopener">WhatsApp: 068 122 6185</a></p></div></div><div class="wide copyright">© 2026 Pequlieer. All rights reserved.</div></footer>
-<a class="whatsapp-float" href="https://wa.me/27681226185?text=Hi%20Pequlieer%2C%20I%20need%20help%20with%20a%20service." target="_blank" rel="noopener" aria-label="Chat with Pequlieer on WhatsApp">Chat with Pequlieer</a>
-<script>
-(function(){
-  const categoryCards = Array.from(document.querySelectorAll("#browse-services .popular-card"));
-  const categoryPanel = document.getElementById("category-services-panel");
-  const categoryPanelTitle = document.getElementById("category-services-title");
-  const categoryPanelDescription = document.getElementById("category-services-description");
-  const categoryServiceLinks = document.getElementById("category-service-links");
-  const closePanelButton = document.getElementById("category-services-close");
-  let activeCategory = "";
-  let activeCategoryTrigger = null;
-
-  function getScrollBehavior(){
-    return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
-  }
-
-  const serviceOptions = {
-    "Cleaning & Household Assistance": ["General household cleaning", "Deep cleaning", "Moving-in / moving-out cleaning", "Household organisation"],
-    "Moving & Furniture Help": ["Home moving assistance", "Furniture moving", "Packing and unpacking", "Loading and unloading"],
-    "Digital & Business Support": ["Simple business website", "Website updates and maintenance", "Social media content and profile support", "Business cards and stationery design", "Flyers, posters and brochures", "Menus and promotional materials", "Print-ready document preparation and printing coordination", "Online presence review"],
-    "English Tutoring & Learning Support": ["English tutoring for primary school", "English tutoring for high school", "Adult English learning", "Homework assistance", "Reading and writing support", "English exam preparation"],
-    "Events, Catering & Decor": ["Catering and food preparation", "Event decor and styling", "Event setup and preparation", "Combined catering and decor"],
-    "Babysitting & Childcare": ["Babysitting", "Childcare (discuss age and requirements)"],
-    "Cape Town Tours & Cultural Experiences": ["Local culture and everyday life experiences", "Local food, markets and neighbourhood experiences", "Arts, crafts and creative experiences", "Cape Town history and heritage experiences", "Local tour guide and guided city tours", "Sightseeing and places of interest", "Help planning a personalised Cape Town itinerary", "Practical assistance for visitors"],
-    "Something Else": ["A service not listed here", "I'm not sure which service I need", "Help me choose the right category"]
-  };
-
-  function serviceRequestUrl(category, specific){
-    const params = new URLSearchParams();
-    params.set("service",category);
-    params.set("specific",specific);
-    params.set("request","I'm looking for " + specific + " under " + category + ".");
-    return "request.html?" + params.toString();
-  }
-
-  function showCategoryServices(category, shouldScroll){
-    if(!categoryPanel || !categoryServiceLinks) return;
-    activeCategory = category;
-    const options = serviceOptions[category] || [];
-    categoryCards.forEach(card => {
-      const active = card.dataset.service === category;
-      card.classList.toggle("is-active",active);
-      card.setAttribute("aria-expanded",active ? "true" : "false");
-      const arrow = card.querySelector(".popular-arrow");
-      if(arrow) arrow.textContent = active ? "−" : "＋";
-    });
-    document.querySelectorAll(".service-card").forEach(card => {
-      card.setAttribute("aria-expanded",card.dataset.service === category ? "true" : "false");
-    });
-    categoryPanelTitle.textContent = category;
-    if(categoryPanelDescription) categoryPanelDescription.textContent = "Choose a service below. The next page will open with your selection already filled in.";
-    categoryServiceLinks.innerHTML = "";
-    options.forEach(option => {
-      const link = document.createElement("a");
-      link.className = "category-service-link";
-      link.href = serviceRequestUrl(category,option);
-      link.innerHTML = '<span class="category-service-check" aria-hidden="true">↗</span><span>' + option + '</span>';
-      categoryServiceLinks.appendChild(link);
-    });
-    categoryPanel.hidden = false;
-    if(shouldScroll){
-      setTimeout(function(){
-        categoryPanel.scrollIntoView({behavior:getScrollBehavior(),block:"nearest"});
-      },40);
-    }
-  }
-
-  function closeCategoryServices(restoreFocus = true){
-    if(categoryPanel) categoryPanel.hidden = true;
-    activeCategory = "";
-    categoryCards.forEach(card => {
-      card.classList.remove("is-active");
-      card.setAttribute("aria-expanded","false");
-      const arrow = card.querySelector(".popular-arrow");
-      if(arrow) arrow.textContent = "＋";
-    });
-    document.querySelectorAll(".service-card").forEach(card => card.setAttribute("aria-expanded","false"));
-    if(restoreFocus && activeCategoryTrigger && document.contains(activeCategoryTrigger) && !activeCategoryTrigger.hidden){
-      activeCategoryTrigger.focus({preventScroll:true});
-    }
-    activeCategoryTrigger = null;
-  }
-
-  categoryCards.forEach(card => {
-    card.addEventListener("click",function(event){
-      event.preventDefault();
-      const category = card.dataset.service;
-      if(activeCategory === category && !categoryPanel.hidden){
-        closeCategoryServices();
-        return;
-      }
-      activeCategoryTrigger = card;
-      showCategoryServices(category,true);
-      if(categoryPanelTitle) categoryPanelTitle.focus({preventScroll:true});
-    });
-  });
-
-  if(closePanelButton) closePanelButton.addEventListener("click",function(){closeCategoryServices(true);});
-
-  document.querySelectorAll(".service-card").forEach(card => {
-    const choose = function(){
-      const category = card.dataset.service;
-      const browse = document.getElementById("browse-services");
-      if(browse) browse.scrollIntoView({behavior:getScrollBehavior(),block:"start"});
-      categoryCards.forEach(item => item.hidden = false);
-      if(categoryStatus){categoryStatus.hidden = true;categoryStatus.textContent = "";}
-      if(searchInput){searchInput.value = ""; }
-      currentSearchTerm = "";
-      showCategoryServices(category,false);
-      if(categoryPanelTitle) categoryPanelTitle.focus({preventScroll:true});
-      if(categoryPanel) setTimeout(function(){categoryPanel.scrollIntoView({behavior:getScrollBehavior(),block:"nearest"});},80);
-    };
-    card.addEventListener("click",choose);
-  });
-
-})();
-</script>
-</body>
-</html>
+<footer id="contact"><div class="wide footer-grid">
+<div><a class="brand footer-brand" href="#home">PEQULIEER</a><p>A family of services. A world of possibilities.</p></div>
+<div><p class="footer-title">Explore</p><p><a href="#services">Our Services</a></p><p><a href="#about">About Us</a></p><p><a href="#faq">FAQ</a></p><p><a href="privacy.html">Privacy Notice</a></p></div>
+<div><p class="footer-title">Contact</p><p>Cape Town, South Africa</p><p><a href="https://wa.me/27681226185" target="_blank" rel="noopener">WhatsApp: 068 122 6185</a></p><p><a href="request.html">Make an Enquiry</a></p></div>
+</div><div class="wide copyright">© 2026 Pequlieer. All rights reserved.</div></footer>
+<a class="whatsapp-float" href="https://wa.me/27681226185?text=Hi%20Pequlieer%2C%20I%27d%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener" aria-label="Chat with Pequlieer on WhatsApp">Chat with Pequlieer</a>
+</body></html>
