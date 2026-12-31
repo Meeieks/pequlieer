@@ -3,17 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Make an enquiry about Pequlieer's services in Cape Town. Tell us what you need and we'll discuss the details, availability and pricing with you.">
+<meta name="description" content="Send Pequlieer an enquiry about home care, moving, events, catering, Cape Town experiences or digital services.">
 <meta name="theme-color" content="#f8fcff">
+<meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://pequlieer.co.za/request.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pequlieer">
 <meta property="og:title" content="Make an Enquiry | Pequlieer">
 <meta property="og:description" content="Tell Pequlieer what service you are interested in. We’ll discuss your requirements and the next steps with you.">
 <meta property="og:url" content="https://pequlieer.co.za/request.html">
-<title>Make an Enquiry | Pequlieer</title>
-<link rel="stylesheet" href="style.css?v=20261222-seo-pillars">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>Make an Enquiry | Pequlieer Cape Town</title>
+<link rel="stylesheet" href="style.css?v=20261231-conversion">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261231">
 
 <style>
 .service-specific-fields{margin:18px 0 8px;padding:18px;border:1px solid #d9eaf5;background:#f8fcff}
@@ -177,11 +178,28 @@
     extraFields.innerHTML = fieldSets[key] || "";
     extraFields.hidden = !key;
   }
-  if(service){
-    const match = Array.from(serviceField.options).find(option => option.value.toLowerCase() === service.toLowerCase() || option.text.toLowerCase() === service.toLowerCase());
-    if(match) serviceField.value = match.value;
+  const categoryOptions = Array.from(serviceField.options);
+  const exactCategory = categoryOptions.find(option =>
+    option.value.toLowerCase() === service.toLowerCase() ||
+    option.text.toLowerCase() === service.toLowerCase()
+  );
+  const lowerService = service.toLowerCase();
+  let mappedCategory = "";
+  if(exactCategory){
+    mappedCategory = exactCategory.value;
+  }else if(/home|clean|moving|furniture|transport/.test(lowerService)){
+    mappedCategory = categoryOptions.find(option => /home care/i.test(option.text))?.value || "";
+  }else if(/event|catering|decor|décor/.test(lowerService)){
+    mappedCategory = categoryOptions.find(option => /events/i.test(option.text))?.value || "";
+  }else if(/tour|visitor|sightseeing|experience/.test(lowerService)){
+    mappedCategory = categoryOptions.find(option => /tours|visitor/i.test(option.text))?.value || "";
+  }else if(/digital|website|social media|marketing|business/.test(lowerService)){
+    mappedCategory = categoryOptions.find(option => /digital/i.test(option.text))?.value || "";
   }
-  if(specificField && specific) specificField.value = specific;
+  if(mappedCategory) serviceField.value = mappedCategory;
+  if(specificField){
+    specificField.value = specific || (!exactCategory && mappedCategory ? service : "");
+  }
   if(detailField){
     if(initialRequest && search) detailField.value = initialRequest + "\n\nMore specifically, I’m looking for: " + search;
     else if(initialRequest) detailField.value = initialRequest;
@@ -213,9 +231,11 @@
     fallback.href = url;
     fallback.hidden = false;
     document.getElementById("customer-form-status").textContent = "WhatsApp should open with your prepared message. Check the details and press Send to submit your enquiry.";
+    if(window.pequlieerTrack) window.pequlieerTrack("enquiry_message_prepared",{service_category:chosenService});
     window.open(url,"_blank","noopener,noreferrer");
   });
 })();
 </script>
+<script src="analytics.js?v=20261231" defer></script>
 </body>
 </html>
