@@ -3,7 +3,7 @@
   function track(eventName, params){
     var payload=Object.assign({page_location:window.location.href,page_title:document.title},params||{});
     if(typeof window.gtag==="function") window.gtag("event",eventName,payload);
-    if(Array.isArray(window.dataLayer)) window.dataLayer.push(Object.assign({event:eventName},payload));
+    else if(Array.isArray(window.dataLayer)) window.dataLayer.push(Object.assign({event:eventName},payload));
   }
   window.pequlieerTrack=track;
   document.addEventListener("click",function(event){
