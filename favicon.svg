@@ -1,17 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#fffdf3"/>
-      <stop offset=".22" stop-color="#c9c6bb"/>
-      <stop offset=".42" stop-color="#fffdf3"/>
-      <stop offset=".62" stop-color="#77766f"/>
-      <stop offset=".82" stop-color="#f4f0e2"/>
-      <stop offset="1" stop-color="#a6a49b"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="9" fill="#050505"/>
-  <ellipse cx="32" cy="32" rx="26" ry="18" fill="none" stroke="url(#metal)" stroke-width="1.6" transform="rotate(-28 32 32)"/>
-  <ellipse cx="32" cy="32" rx="23" ry="14.5" fill="none" stroke="url(#metal)" stroke-width="1.2" transform="rotate(-28 32 32)"/>
-  <text x="32" y="46" text-anchor="middle" font-family="Palatino Linotype, Georgia, serif" font-size="42" font-weight="400" fill="url(#metal)">P</text>
-  <path d="M18 43 C24 34 34 29 43 29" fill="none" stroke="url(#metal)" stroke-width="1.7" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Pequlieer">
+  <rect width="64" height="64" rx="8" fill="#ffffff"/>
+  <text x="31" y="51" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="56" font-weight="900" letter-spacing="-4" fill="#064db3">Q</text>
 </svg>
